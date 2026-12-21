@@ -3,106 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f5f7">
-  <meta name="description" content="ExpenseManager — учёт доходов и расходов, категории, счета и отчёты в одном месте.">
-  <title>ExpenseManager — доходы и расходы</title>
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Ведите учёт по картам и наличным в ExpenseManager. Смотрите расходы по категориям за любой период и сравнивайте доходы и траты за полгода.">
+  <title>ExpenseManager — учёт личных финансов</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="ExpenseManager — на главную">
-      <span class="brand-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V6zm0 0 14-3v3M21 11h-6v5h6"/></svg>
-      </span>
-      <span>ExpenseManager</span>
-    </a>
-    <nav aria-label="Навигация">
-      <a href="#features">Возможности</a>
-      <a class="nav-cta" href="https://expense.topit-projects.ru/">Регистрация <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero page-width">
-      <div class="hero-copy">
-        <h1>Сколько пришло.<br><span>Сколько ушло.</span></h1>
-        <p class="lead">ExpenseManager собирает доходы, расходы и счета в одном месте. Добавляйте операции и смотрите, как меняются ваши финансы.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="https://expense.topit-projects.ru/">Открыть ExpenseManager <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#features">Возможности</a>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#1769d2"/><path transform="translate(7.5 7.5) scale(.875)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" d="M3 6h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V6zm0 0 14-3v3M21 11h-6v5h6"/></svg>ExpenseManager</a>
+  <nav><a href="#guide">Как это работает</a><a href="#reports">Отчёты</a><a href="#csv">Импорт</a><a href="#questions">Вопросы</a></nav>
+  <a class="login" href="https://expense.topit-projects.ru/">Войти <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
+</header>
+<main>
+  <section class="hero wrap">
+    <div>
+      <h1>Сколько уходит<br><em>на продукты?<svg viewBox="0 0 400 25" aria-hidden="true"><path d="M4 21Q130 -4 394 10Q248 6 180 17" stroke="#1769d2" stroke-width="3" fill="none" stroke-linecap="round"/></svg></em></h1>
+      <p>В супермаркете платите картой, на рынке — наличными. Запишите обе покупки в ExpenseManager и посмотрите общую сумму за месяц в категории «Продукты».</p>
+      <a class="cta" href="https://expense.topit-projects.ru/">Начать учёт <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="wallet">
+        <div class="back"></div>
+        <div class="card"><i></i></div>
+        <div class="paper">
+          <svg viewBox="0 0 60 45"><path d="M3 16h54l-7 26H10zM11 16 24 3m24 13L36 3M21 24l1 10m8-10v10m9-10-1 10" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>
+          <b>Продукты</b>
+          <div>Хлеб <span>× 1</span></div><div>Молоко <span>× 1</span></div><div>Яблоки <span>× 4</span></div>
+          <i></i>
         </div>
-      </div>
-
-      <div class="product-preview" aria-label="Пример экрана ExpenseManager без демонстрационных данных">
-        <div class="preview-header">
-          <div class="preview-brand">
-            <span class="brand-icon small" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V6zm0 0 14-3v3M21 11h-6v5h6"/></svg>
-            </span>
-            <span>ExpenseManager</span>
-          </div>
-          <span class="preview-menu" aria-hidden="true">•••</span>
+        <div class="front"><div class="seam"></div>
+          <svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V6zm0 0 14-3v3M21 11h-6v5h6" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </div>
-        <div class="preview-body">
-          <div class="preview-title">
-            <div><h2>Обзор</h2><p>Доходы и расходы</p></div>
-            <span class="period">Период <b>⌄</b></span>
-          </div>
-          <div class="balance-row">
-            <div class="balance-card"><span>Доходы</span><strong>—</strong></div>
-            <div class="balance-card"><span>Расходы</span><strong>—</strong></div>
-            <div class="balance-card"><span>Баланс</span><strong>—</strong></div>
-          </div>
-          <div class="preview-grid">
-            <section class="preview-panel">
-              <div class="panel-title"><h3>Доходы и расходы</h3><span>6 месяцев</span></div>
-              <div class="empty-chart"><div class="chart-lines"><i></i><i></i><i></i><i></i></div><p>Нет операций за этот период</p></div>
-            </section>
-            <section class="preview-panel spending-panel">
-              <div class="panel-title"><h3>Структура расходов</h3></div>
-              <div class="empty-spending"><span class="empty-ring" aria-hidden="true"></span><p>Расходов пока нет</p></div>
-            </section>
-          </div>
-          <div class="preview-footer"><span class="status-dot"></span> Данные появятся после добавления операций</div>
-        </div>
+        <div class="strap"><i></i></div>
       </div>
-    </section>
-
-    <section class="story page-width" id="features">
-      <div class="story-intro"><h2>Записали сегодня.<br><span>Увидели картину завтра.</span></h2><p>Каждая операция становится частью общей истории: от отдельной покупки до итогов за несколько месяцев.</p></div>
-      <article class="story-row">
-        <div class="story-copy"><h3>Начните с записи</h3><p>Укажите доход или расход, сумму, дату, категорию и счёт. Операция появится в истории и попадёт в общую сводку.</p><ul><li>Доходы и расходы</li><li>Категории и дата</li><li>История операций</li></ul></div>
-        <div class="story-art entry-art" aria-label="Поля операции"><div class="art-window"><div class="art-title">Новая операция <span>×</span></div><div class="type-pills"><span>↓ Расход</span><span>↑ Доход</span></div><div class="field-label">Категория</div><div class="field">Выберите категорию <span>⌄</span></div><div class="field-label">Сумма</div><div class="field">Введите сумму <span>₽</span></div></div></div>
-      </article>
-      <article class="story-row reverse">
-        <div class="story-copy"><h3>Посмотрите на расходы целиком</h3><p>На главном экране видны баланс, доходы и расходы. График показывает динамику за шесть месяцев, а сводка — структуру расходов по категориям.</p><ul><li>Динамика за шесть месяцев</li><li>Структура расходов</li><li>Итоги по категориям</li></ul></div>
-        <div class="story-art report-art"><div class="report-window"><div class="art-title">Структура расходов</div><div class="report-empty"><div class="report-ring"></div><p>Расходов пока нет</p></div></div><div class="report-caption">Отчёт заполнится вашими операциями</div></div>
-      </article>
-      <article class="story-row">
-        <div class="story-copy"><h3>Несколько счетов — одна история</h3><p>Создавайте счета и записывайте переводы между ними. Так проще учитывать деньги, которые хранятся в разных местах.</p><ul><li>Несколько счетов</li><li>Переводы между счетами</li><li>Операции по счёту</li></ul></div>
-        <div class="story-art accounts-art"><div class="account-lines"><div><span class="account-symbol">▣</span><strong>Счета</strong></div><div><span>Перевод между счетами</span><span>↗</span></div><div><span>История операций</span><span>→</span></div></div></div>
-      </article>
-    </section>
-    <section class="details page-width"><div><h2>Данные под рукой.</h2></div><div class="detail-list"><div><h3>Импорт и экспорт CSV</h3><p>Загружайте операции из файла и сохраняйте историю в CSV.</p></div><div><h3>Фильтры по периоду и категории</h3><p>Выбирайте нужные даты и категории, чтобы посмотреть отдельную часть истории.</p></div><div><h3>Светлая и тёмная темы</h3><p>Выберите оформление, в котором вам удобно работать.</p></div></div></section>
-    <section class="closing page-width" id="registration">
-      <div class="closing-inner">
-        <span class="brand-icon closing-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V6zm0 0 14-3v3M21 11h-6v5h6"/></svg>
-        </span>
-        <h2>Ваши финансы.<br>Ваша история.</h2>
-        <p>Создайте аккаунт и добавьте первую операцию.</p>
-        <a class="button primary closing-button" href="https://expense.topit-projects.ru/">Регистрация <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section id="guide">
+    <div class="wrap split feature">
+      <div class="prose">
+        <h2>Две покупки.<br><em>Одна категория.</em></h2>
+        <p>Заведите счета «Карта» и «Наличные». При каждой покупке укажите, чем платили, и выберите категорию «Продукты».</p>
+        <p>Сняли деньги в банкомате? Запишите перевод с карты на наличные. В итог попадёт только то, что вы потратили в магазине и на рынке.</p>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer page-width">
-    <a class="brand footer-brand" href="#top">
-      <span class="brand-icon footer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V6zm0 0 14-3v3M21 11h-6v5h6"/></svg></span>
-      <span>ExpenseManager</span>
-    </a>
-    <a class="footer-link" href="https://expense.topit-projects.ru/">Перейти в сервис ↗</a>
-  </footer>
-  <script src="script.js"></script>
+      <div class="ticket">
+        <h3>Пример покупок за день</h3>
+        <p>Поменяйте суммы на свои</p>
+        <label><span>Супермаркет<small>Карта</small></span><span class="money"><input inputmode="decimal" maxlength="10" value="450,50" aria-label="Супермаркет, сумма в рублях"> ₽</span></label>
+        <label><span>Рынок<small>Наличные</small></span><span class="money"><input inputmode="decimal" maxlength="10" value="320" aria-label="Рынок, сумма в рублях"> ₽</span></label>
+        <div class="total">Продукты <output aria-live="polite">770,50 ₽</output></div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+  </section>
+  <section id="reports" class="wrap split feature">
+    <div class="prose">
+      <h2>В каком месяце<br><em>тратили больше?</em></h2>
+      <p>В обзоре можно сравнить доходы и расходы за полгода. Выберите месяц на графике, чтобы посмотреть расходы по категориям.</p>
+      <p>В нашем примере в апреле потратили на 11 000 ₽ больше, чем заработали. Почти 60 % расходов пришлось на дом. Чтобы найти конкретную покупку, выберите в истории даты и категорию.</p>
+    </div>
+    <div class="report">
+      <h3>Пример отчёта за полгода</h3>
+      <div class="legend"><span>Доходы</span><span>Расходы</span></div>
+      <div class="plot" role="group" aria-label="Выберите месяц"></div>
+      <div class="summary" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="transfer" id="csv">
+    <div class="wrap split feature">
+      <div class="prose">
+        <h2>Уже ведёте учёт<br><em>в таблице?</em></h2>
+        <p>Перенесите историю через CSV. Скачайте шаблон, вставьте свои строки под заголовками и сохраните файл с точкой с запятой в качестве разделителя.</p>
+        <p>Перед загрузкой проверьте, что названия счетов и категорий совпадают с теми, что в ExpenseManager. За раз можно импортировать до 1 000 операций.</p>
+        <a class="download" href="data:text/csv;charset=utf-8,%D0%94%D0%B0%D1%82%D0%B0%3B%D0%A2%D0%B8%D0%BF%3B%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3B%D0%A1%D1%87%D1%91%D1%82%3B%D0%A1%D1%83%D0%BC%D0%BC%D0%B0%2C%20%E2%82%BD%0D%0A" download="ExpenseManager.csv"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Скачать шаблон CSV</a>
+      </div>
+      <div class="documents" aria-hidden="true">
+        <div class="folder"></div><div class="sheet"><b>CSV</b><div></div></div>
+        <div class="cover"><svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V6zm0 0 14-3v3M21 11h-6v5h6" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap split faq" id="questions">
+    <div><h2>Вопросы об учёте</h2></div>
+    <div>
+      <details><summary>Нужно ли вносить все прошлые покупки?</summary><p>Можно начать с сегодняшнего дня и вести только одну категорию. Если хотите узнать расходы за полный месяц, добавьте покупки с первого числа вручную или загрузите их из CSV.</p></details>
+      <details><summary>Что будет, если загрузить файл дважды?</summary><p>Записи продублируются. Если вы регулярно переносите покупки из таблицы, оставляйте в файле только новые строки.</p></details>
+      <details><summary>Как узнать, сколько ушло на продукты за отпуск?</summary><p>В отчёте укажите даты поездки. В итогах по категориям найдите «Продукты». Чтобы увидеть отдельные покупки, задайте те же даты и категорию в истории.</p></details>
+      <details><summary>Что делать, если покупка попала не в ту категорию?</summary><p>Найдите покупку в истории по дате и сумме. Нажмите «Изменить категорию», выберите нужную и сохраните запись.</p></details>
+      <details><summary>Можно ли забрать историю операций?</summary><p>Да, выгрузите операции в CSV. Файл можно открыть в Excel или Google Таблицах и продолжить расчёты там.</p></details>
+    </div>
+  </section>
+  <section class="end">
+    <h2>Начните с последнего чека</h2>
+    <p>На странице входа выберите «Зарегистрироваться».</p>
+    <a class="cta" href="https://expense.topit-projects.ru/">Регистрация <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#1769d2"/><path transform="translate(7.5 7.5) scale(.875)" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" d="M3 6h16a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2V6zm0 0 14-3v3M21 11h-6v5h6"/></svg>ExpenseManager</a><a href="#top">Наверх ↑</a></footer>
 </body>
 </html>
